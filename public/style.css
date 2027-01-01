@@ -12,8 +12,8 @@ p{margin:0;max-width:56ch;text-wrap:pretty}
 .merk{font-size:26px;font-weight:900;font-style:italic;letter-spacing:-.04em;text-decoration:none}
 .top nav{display:flex;gap:4px}.top nav a{min-width:44px;padding:10px 6px;text-align:center;font-size:15px;font-weight:700;text-decoration:none}.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
 /* openingsbeeld: landschap (tools/landschap.mjs) */
-.held{position:relative;background:var(--cyaan);min-height:clamp(620px,94svh,940px);overflow:clip}.land{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 100%}
-.kop{position:relative;padding:clamp(96px,13svh,136px) var(--rand) 0;display:grid;gap:18px;justify-items:start}.kop h1{font-size:clamp(42px,6.2vw,92px);max-width:12em}.intro{font-size:clamp(18px,1.5vw,22px);font-weight:600;max-width:44ch}
+.held{position:relative;background:var(--cyaan);min-height:clamp(740px,57vw,1000px);overflow:clip}.land{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 100%}
+.kop{position:relative;padding:100px var(--rand) 0;display:grid;gap:18px;justify-items:start}.kop h1{font-size:clamp(42px,6.2vw,92px);max-width:12em}.intro{font-size:clamp(18px,1.5vw,22px);font-weight:600;max-width:44ch}
 /* visie */
 .visie{padding:clamp(64px,8vw,120px) var(--rand);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(32px,6vw,96px);align-items:start}.visie .tekst{display:grid;gap:20px}.visie .tekst p{font-size:clamp(19px,1.6vw,23px);line-height:1.5}
 .visie dl{margin:0}.visie dl div{padding:0 0 26px}.visie dt{font-size:24px;font-weight:800;letter-spacing:-.02em;color:#0f6b50}.visie dd{margin:4px 0 0;max-width:52ch}
