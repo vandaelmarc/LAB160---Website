@@ -21,7 +21,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 840" fill
 <g id="loof"><path d="M-6 0h12v-50H-6z" fill="#5a3b25"/><path d="M0-150c26 0 40 18 38 36 18 8 22 34 6 48-8 24-34 28-46 20-16 8-40 0-44-20-16-12-12-38 4-48 0-20 18-36 42-36z" fill="#2f9457"/><path d="M0-150c26 0 40 18 38 36 18 8 22 34 6 48-8 24-34 28-46 20 30-20 34-70 2-104z" fill="#1f7a4b"/></g>
 </defs>
 <path d="M0 0h1600v840H0z" fill="url(#lucht)"/>
-<circle cx="1290" cy="250" r="74" fill="#ffd45e"/>
+<circle cx="1290" cy="318" r="66" fill="#ffd45e"/>
 <path d="M0 470C180 380 300 420 470 350S800 420 960 360s330-80 640 50v430H0z" fill="#7fd0c4"/>
 <path d="M0 540c200-90 380-60 560-90s360 60 560 10 320-40 480 10v370H0z" fill="#3fa387"/>
 ${rij(26, 20, 1600, (x) => 556 + 14 * Math.sin(x / 170), .62, spar)}
@@ -50,3 +50,9 @@ ${punt(24, 232)}${punt(324, 234)}${punt(620, 190)}${punt(920, 142)}
 </svg>
 `;
 fs.writeFileSync(path.join(path.dirname(UIT), "route.svg"), route);
+
+// De klok achter Claire, zoals op het startscherm van Viking Workout (20 van de 60 minuten)
+const op = (m, q) => { const a = (m * Math.PI) / 30; return `${(310 + q * Math.sin(a)).toFixed(1)} ${(310 - q * Math.cos(a)).toFixed(1)}`; };
+const klok = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 620" fill="none" stroke-linecap="round"><circle cx="310" cy="310" r="285" fill="#f4f9fa" stroke="#d3e2e6" stroke-width="10"/><path d="M310 310L${op(0, 263)}A263 263 0 0 1 ${op(20, 263)}z" fill="#19b9d3" fill-opacity=".32"/>${Array.from({ length: 12 }, (_, i) => `<path d="M${op(i * 5, i % 3 ? 254 : 240)}L${op(i * 5, 266)}" stroke="${i < 5 ? "#19b9d3" : "#b9c9ce"}" stroke-width="${i % 3 ? 6 : 10}"/>`).join("")}<path d="M310 310L${op(20, 185)}" stroke="#19b9d3" stroke-width="12"/></svg>
+`;
+fs.writeFileSync(path.join(path.dirname(UIT), "klok.svg"), klok);

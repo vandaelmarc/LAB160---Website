@@ -6,6 +6,9 @@ De site op [lab160.eu](https://lab160.eu): startpagina en privacy, in vier talen
 - `tools/build.mjs` maakt de pagina's in `public/` en controleert of elke taal volledig is en elke verwijzing bestaat
 - `public/style.css`, `public/site.js`, `public/img/`, `public/font/`, `public/audio/` opmaak, de stem van Claire en beelden
 - `tools/landschap.mjs` tekent het landschap en de voorbeeldroute in `public/img/`
+- `public/img/natuur.webp` (en `natuur-gsm.webp`): de foto van de BPM-generator, al donker getint
+
+Het ontwerp volgt de apps: witte kaarten op een donkere natuurfoto. Een cyaan bovenrand betekent "werkt nu", grijs betekent "in de maak".
 
 ## Aanpassen
 

@@ -23,7 +23,7 @@ function head(l, up, title, desc, pad, extra = "") {
 <title>${esc(title)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#1bb8d4">
+<meta name="theme-color" content="#0a1d21">
 <link rel="canonical" href="${SITE}/${map(l)}${pad}">
 ${TALEN.map((x) => `<link rel="alternate" hreflang="${x}" href="${SITE}/${map(x)}${pad}">`).join("\n")}
 <link rel="alternate" hreflang="x-default" href="${SITE}/${pad}">
@@ -54,25 +54,23 @@ for (const l of TALEN) {
 <body>
 ${top(l, up, "")}
 <main id="inhoud">
-<section class="held">
-<img class="land" src="${up}img/landschap.svg" alt="${esc(x.heroAlt)}" width="1600" height="840" fetchpriority="high">
 <div class="kop"><h1>${x.h1}</h1><p class="intro">${x.intro}</p><a class="knop" href="#apps">${x.kies}</a></div>
-</section>
-<section class="visie"><div class="tekst"><h2>${x.viH}</h2><p>${x.viP}</p></div>
+<section class="kaart visie"><img class="land" src="${up}img/landschap.svg" alt="${esc(x.heroAlt)}" width="1600" height="840">
+<div class="tekst"><h2>${x.viH}</h2><p>${x.viP}</p></div>
 <dl>${x.vi.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></section>
-<section class="app wo" id="apps"><div class="tekst"><h2>${x.woH}</h2><p>${x.woP}</p><p class="klein">${x.woS}</p><a class="knop" href="${WO}">${x.woB}</a></div>
-<img src="${up}img/app-workout-${l}.webp" alt="${esc(x.woAlt)}" width="1500" height="900" loading="lazy"></section>
-<section class="app bp"><img src="${up}img/app-bpm-${l}.webp" alt="${esc(x.bpAlt)}" width="1080" height="1100" loading="lazy">
-<div class="tekst"><h2>${x.bpH}</h2><p>${x.bpP}</p><a class="knop" href="${BPM}${map(l)}">${x.bpB}</a></div></section>
-<section class="routes"><div class="tekst"><p class="maak">${x.roT}</p><h2>${x.roH}</h2><p>${x.roP}</p></div>
+<section class="kaart app wo" id="apps"><div class="tekst"><h2><img src="${up}img/workout.png" alt="" width="52" height="52">${x.woH}</h2><p>${x.woP}</p><p class="klein">${x.woS}</p><a class="knop" href="${WO}">${x.woB}</a></div>
+<img class="scherm" src="${up}img/app-workout-${l}.webp" alt="${esc(x.woAlt)}" width="1500" height="900" loading="lazy"></section>
+<section class="kaart app bp"><div class="tekst"><h2><img src="${up}img/bpm.svg" alt="" width="52" height="52">${x.bpH}</h2><p>${x.bpP}</p><a class="knop" href="${BPM}${map(l)}">${x.bpB}</a></div>
+<div class="vak"><img class="scherm" src="${up}img/app-bpm-${l}.webp" alt="${esc(x.bpAlt)}" width="1080" height="1100" loading="lazy"></div></section>
+<section class="kaart straks routes"><div class="tekst"><p class="maak">${x.roT}</p><h2>${x.roH}</h2><p>${x.roP}</p></div>
 <figure><img src="${up}img/route.svg" alt="" width="1200" height="300" loading="lazy"><ol>${x.roI.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ol><figcaption>${x.roC}</figcaption></figure>
-<div class="oproep"><p>${x.roV}</p><a class="knop" href="mailto:${MAIL}">${x.roB}</a></div></section>
-<section class="samen"><div class="tekst"><h2>${x.inH}</h2><p>${x.inP}</p></div>
-<div class="lijsten"><div><h3>${x.kanH}</h3><ul>${x.kan.map((t) => `<li>${t}</li>`).join("")}</ul></div><div><h3>${x.wilH}</h3><ul>${x.wil.map((t) => `<li>${t}</li>`).join("")}</ul></div></div>
-<div class="oproep"><p>${x.inV}</p><a class="knop" href="mailto:${MAIL}">${x.inB}</a><p class="klein">${x.inK}</p></div></section>
+<div class="oproep"><p>${x.roV}</p><a class="knop licht" href="mailto:${MAIL}">${x.roB}</a></div></section>
 <section class="natuur"><div class="tekst"><h2>${x.naH}</h2><p>${x.naP}</p></div><ul>${x.na.map((t) => `<li>${t}</li>`).join("")}</ul></section>
-<section class="claire"><img src="${up}img/claire.webp" alt="${esc(x.clAlt)}" width="480" height="760" loading="lazy">
-<div class="tekst"><h2>${x.clH}</h2><p>${x.clP}</p><blockquote>${x.clQ}</blockquote><button class="knop" id="hoor" type="button" data-src="${up}audio/claire-${l}.mp3" data-stop="${esc(x.clStop)}">${x.clB}</button></div></section>
+<section class="kaart samen"><div class="tekst"><h2>${x.inH}</h2><p>${x.inP}</p></div>
+<div class="lijsten"><div class="kan"><h3>${x.kanH}</h3><ul>${x.kan.map((t) => `<li>${t}</li>`).join("")}</ul></div><div><h3>${x.wilH}</h3><ul>${x.wil.map((t) => `<li>${t}</li>`).join("")}</ul></div></div>
+<div class="oproep"><p>${x.inV}</p><a class="knop" href="mailto:${MAIL}">${x.inB}</a></div><p class="klein">${x.inK}</p></section>
+<section class="kaart claire"><div class="tekst"><h2>${x.clH}</h2><p>${x.clP}</p><blockquote>${x.clQ}</blockquote><button class="knop" id="hoor" type="button" data-src="${up}audio/claire-${l}.mp3" data-stop="${esc(x.clStop)}">${x.clB}</button></div>
+<div class="klok"><img src="${up}img/claire.webp" alt="${esc(x.clAlt)}" width="480" height="760" loading="lazy"></div></section>
 <p class="vraag">${x.askH} <a href="mailto:${MAIL}">${x.askB}</a></p>
 </main>
 ${foot(l, up)}
@@ -83,9 +81,9 @@ ${foot(l, up)}
   write(map(l) + "privacy/index.html", `${head(l, u2, `${p.t} | LAB160`, p.lead, "privacy/")}
 <body class="blad">
 ${top(l, u2, "privacy/")}
-<main id="inhoud"><h1>${p.t}</h1><p class="lead">${p.lead}</p>
+<main id="inhoud"><article class="kaart"><h1>${p.t}</h1><p class="lead">${p.lead}</p>
 ${p.s.map(([h, ...t]) => `<h2>${h}</h2>${t.map((q) => `<p>${q}</p>`).join("")}`).join("\n")}
-<p class="klein">${p.upd}</p></main>
+<p class="klein">${p.upd}</p></article></main>
 ${foot(l, u2)}
 </body>
 </html>
@@ -93,7 +91,7 @@ ${foot(l, u2)}
 }
 // 404: meertalig, met absolute adressen omdat de pagina op elk adres kan verschijnen
 write("404.html", head("nl", "/", "LAB160", TEKST.nl.nfH, "").replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, "").replace("</title>", '</title>\n<meta name="robots" content="noindex">') + `
-<body class="blad"><header class="top"><a class="merk" href="/">LAB160</a></header><main id="inhoud">${TALEN.map((l) => `<p class="lead" lang="${l}">${TEKST[l].nfH} <a href="/${map(l)}">${TEKST[l].nfB}</a></p>`).join("")}</main></body></html>
+<body class="blad"><header class="top"><a class="merk" href="/">LAB160</a></header><main id="inhoud"><div class="kaart">${TALEN.map((l) => `<p class="lead" lang="${l}">${TEKST[l].nfH} <a href="/${map(l)}">${TEKST[l].nfB}</a></p>`).join("")}</div></main></body></html>
 `);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", "privacy/"].flatMap((p) => TALEN.map((l) => `<url><loc>${SITE}/${map(l)}${p}</loc></url>`)).join("\n")}\n</urlset>\n`);
