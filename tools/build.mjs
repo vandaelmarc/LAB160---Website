@@ -10,11 +10,11 @@ const VB = process.env.VOORBEELD, OUT = VB ? path.resolve(VB) : path.join(ROOT, 
 if (VB) fs.cpSync(path.join(ROOT, "public"), OUT, { recursive: true });
 const SITE = "https://lab160.eu", MAIL = "info@lab160.eu", WO = "https://lab160-workout.pages.dev/", BPM = "https://bpm-playlist-maker.pages.dev/";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-const SCENE = ["grap", "uitleg", "moed", "brul", "stil"];
+const SCENE = ["grap", "uitleg", "moed", "zit", "brul", "stil"];
 const ix = VB ? "index.html" : "";
 for (const l of TALEN) for (const k of Object.keys(TEKST.nl)) if (!TEKST[l][k] || TEKST[l][k].length === undefined || (Array.isArray(TEKST.nl[k]) && TEKST[l][k].length !== TEKST.nl[k].length)) throw new Error(`tekst ontbreekt: ${l}.${k}`);
 const map = (l) => (l === "nl" ? "" : l + "/");
-const write = (p, s) => { const f = path.join(OUT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
+const write = (p, s) => { const f = path.join(OUT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, p.startsWith("fr/") ? s.replace(/ ([:;?!])/g, "\u00a0$1") : s); }; // Frans: vaste spatie voor : ; ? !
 
 function head(l, up, title, desc, pad, extra = "") {
   return `<!DOCTYPE html>
@@ -71,7 +71,7 @@ ${top(l, up, "")}
 <div class="lijsten"><div class="kan"><h3>${x.kanH}</h3><ul>${x.kan.map((t) => `<li>${t}</li>`).join("")}</ul></div><div><h3>${x.wilH}</h3><ul>${x.wil.map((t) => `<li>${t}</li>`).join("")}</ul></div></div>
 <div class="oproep"><p>${x.inV}</p><a class="knop" href="mailto:${MAIL}">${x.inB}</a></div><p class="klein">${x.inK}</p></section>
 <section class="kaart claire" id="claire"><div class="tekst"><h2>${x.clH}</h2><p>${x.clP}</p>
-<div class="keuze" role="group" aria-labelledby="wat"><p id="wat">${x.clK}</p>${SCENE.map((c, i) => `<button type="button" aria-pressed="${!i}" data-beeld="${up}img/claire-${c}.webp" data-alt="${esc(x.cl[i][2])}" data-zin="${esc(x.cl[i][1])}"${c === "stil" ? "" : ` data-stem="${up}audio/claire-${c}-${l}.mp3"`}${c === "brul" ? " data-rood" : ""}>${x.cl[i][0]}</button>`).join("")}</div>
+<div class="keuze" role="group" aria-labelledby="wat"><p id="wat">${x.clK}</p>${SCENE.map((c, i) => `<button type="button" aria-pressed="${!i}" data-beeld="${up}img/claire-${c}.webp" data-alt="${esc(x.cl[i][2])}" data-zin="${esc(x.cl[i][1])}"${["zit", "stil"].includes(c) ? "" : ` data-stem="${up}audio/claire-${c}-${l}.mp3"`}${c === "brul" ? ' data-klok="rood"' : c === "zit" ? ' data-klok="straks"' : ""}>${x.cl[i][0]}</button>`).join("")}</div>
 <blockquote id="zin">${x.cl[0][1]}</blockquote><button class="knop" id="hoor" type="button" data-stop="${esc(x.clStop)}">${x.clB}</button></div>
 <div class="klok" id="klok"><img src="${up}img/claire-grap.webp" alt="${esc(x.cl[0][2])}" width="480" height="832" loading="lazy"></div>
 <dl>${x.clF.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></section>

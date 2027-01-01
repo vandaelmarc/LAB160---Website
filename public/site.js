@@ -17,7 +17,7 @@
       knoppen.forEach(function (a) { a.setAttribute("aria-pressed", a === k); });
       beeld.src = k.dataset.beeld; beeld.alt = k.dataset.alt;
       zin.textContent = k.dataset.zin; zin.classList.toggle("stil", stil);
-      klok.classList.toggle("rood", "rood" in k.dataset); hoor.disabled = stil;
+      klok.className = "klok " + (k.dataset.klok || ""); hoor.disabled = stil;
       speel();
     });
   });
