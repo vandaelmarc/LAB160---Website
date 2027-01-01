@@ -55,19 +55,25 @@ for (const l of TALEN) {
 ${top(l, up, "")}
 <main id="inhoud">
 <section class="held">
-<h1>${x.h1}</h1>
-<p class="intro">${x.intro}</p>
-<div class="maat"><button id="tik" type="button" aria-label="${esc(x.tapLabel)}"><span id="getal">160</span></button><img id="loper" src="${up}img/claire-loopt.webp" alt="" width="480" height="760" fetchpriority="high"></div>
-<p class="uitleg" id="uitkomst" role="status" data-start="${esc(x.tapStart)}" data-meer="${esc(x.tapMore)}" data-eenheid="${esc(x.tapUnit)}" data-zones="${esc(x.zones.join("|"))}" data-link="${esc(x.tapLink)}" data-bpm="${BPM}${map(l)}playlist/">${x.tapStart}</p>
+<img class="land" src="${up}img/landschap.svg" alt="${esc(x.heroAlt)}" width="1600" height="840" fetchpriority="high">
+<div class="kop"><h1>${x.h1}</h1><p class="intro">${x.intro}</p><a class="knop" href="#apps">${x.kies}</a></div>
 </section>
-<section class="app wo"><div class="tekst"><h2>${x.woH}</h2><p>${x.woP}</p><p class="klein">${x.woS}</p><a class="knop" href="${WO}">${x.woB}</a></div>
+<section class="visie"><div class="tekst"><h2>${x.viH}</h2><p>${x.viP}</p></div>
+<dl>${x.vi.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></section>
+<section class="app wo" id="apps"><div class="tekst"><h2>${x.woH}</h2><p>${x.woP}</p><p class="klein">${x.woS}</p><a class="knop" href="${WO}">${x.woB}</a></div>
 <img src="${up}img/app-workout-${l}.webp" alt="${esc(x.woAlt)}" width="1500" height="900" loading="lazy"></section>
 <section class="app bp"><img src="${up}img/app-bpm-${l}.webp" alt="${esc(x.bpAlt)}" width="1080" height="1100" loading="lazy">
 <div class="tekst"><h2>${x.bpH}</h2><p>${x.bpP}</p><a class="knop" href="${BPM}${map(l)}">${x.bpB}</a></div></section>
+<section class="routes"><div class="tekst"><p class="maak">${x.roT}</p><h2>${x.roH}</h2><p>${x.roP}</p></div>
+<figure><img src="${up}img/route.svg" alt="" width="1200" height="300" loading="lazy"><ol>${x.roI.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ol><figcaption>${x.roC}</figcaption></figure>
+<div class="oproep"><p>${x.roV}</p><a class="knop" href="mailto:${MAIL}">${x.roB}</a></div></section>
+<section class="samen"><div class="tekst"><h2>${x.inH}</h2><p>${x.inP}</p></div>
+<div class="lijsten"><div><h3>${x.kanH}</h3><ul>${x.kan.map((t) => `<li>${t}</li>`).join("")}</ul></div><div><h3>${x.wilH}</h3><ul>${x.wil.map((t) => `<li>${t}</li>`).join("")}</ul></div></div>
+<div class="oproep"><p>${x.inV}</p><a class="knop" href="mailto:${MAIL}">${x.inB}</a><p class="klein">${x.inK}</p></div></section>
+<section class="natuur"><div class="tekst"><h2>${x.naH}</h2><p>${x.naP}</p></div><ul>${x.na.map((t) => `<li>${t}</li>`).join("")}</ul></section>
 <section class="claire"><img src="${up}img/claire.webp" alt="${esc(x.clAlt)}" width="480" height="760" loading="lazy">
 <div class="tekst"><h2>${x.clH}</h2><p>${x.clP}</p><blockquote>${x.clQ}</blockquote><button class="knop" id="hoor" type="button" data-src="${up}audio/claire-${l}.mp3" data-stop="${esc(x.clStop)}">${x.clB}</button></div></section>
-<section class="zo"><h2>${x.doH}</h2><dl>${x.does.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
-<p class="vraag">${x.askH} <a href="mailto:${MAIL}">${x.askB}</a></p></section>
+<p class="vraag">${x.askH} <a href="mailto:${MAIL}">${x.askB}</a></p>
 </main>
 ${foot(l, up)}
 </body>
