@@ -51,8 +51,9 @@ ${punt(24, 232)}${punt(324, 234)}${punt(620, 190)}${punt(920, 142)}
 `;
 fs.writeFileSync(path.join(path.dirname(UIT), "route.svg"), route);
 
-// De klok achter Claire, zoals op het startscherm van Viking Workout (20 van de 60 minuten)
+// De klok achter Claire, zoals op het startscherm van Viking Workout (20 minuten, en rood voor Waanzin)
 const op = (m, q) => { const a = (m * Math.PI) / 30; return `${(310 + q * Math.sin(a)).toFixed(1)} ${(310 - q * Math.cos(a)).toFixed(1)}`; };
-const klok = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 620" fill="none" stroke-linecap="round"><circle cx="310" cy="310" r="285" fill="#f4f9fa" stroke="#d3e2e6" stroke-width="10"/><path d="M310 310L${op(0, 263)}A263 263 0 0 1 ${op(20, 263)}z" fill="#19b9d3" fill-opacity=".32"/>${Array.from({ length: 12 }, (_, i) => `<path d="M${op(i * 5, i % 3 ? 254 : 240)}L${op(i * 5, 266)}" stroke="${i < 5 ? "#19b9d3" : "#b9c9ce"}" stroke-width="${i % 3 ? 6 : 10}"/>`).join("")}<path d="M310 310L${op(20, 185)}" stroke="#19b9d3" stroke-width="12"/></svg>
+const klok = (m, k) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 620" fill="none" stroke-linecap="round"><circle cx="310" cy="310" r="285" fill="#f4f9fa" stroke="#d3e2e6" stroke-width="10"/><path d="M310 310L${op(0, 263)}A263 263 0 ${m > 30 ? 1 : 0} 1 ${op(m, 263)}z" fill="${k}" fill-opacity=".32"/>${Array.from({ length: 12 }, (_, i) => `<path d="M${op(i * 5, i % 3 ? 254 : 240)}L${op(i * 5, 266)}" stroke="${i * 5 <= m ? k : "#b9c9ce"}" stroke-width="${i % 3 ? 6 : 10}"/>`).join("")}<path d="M310 310L${op(m, 185)}" stroke="${k}" stroke-width="12"/></svg>
 `;
-fs.writeFileSync(path.join(path.dirname(UIT), "klok.svg"), klok);
+fs.writeFileSync(path.join(path.dirname(UIT), "klok.svg"), klok(20, "#19b9d3"));
+fs.writeFileSync(path.join(path.dirname(UIT), "klok-rood.svg"), klok(45, "#dc3224"));
