@@ -10,7 +10,7 @@ De site op [lab160.eu](https://lab160.eu): startpagina en privacy, in vier talen
 
 1. Wijzig de tekst in `src/`, of de opmaak in `public/`.
 2. Draai `node tools/build.mjs`. De pagina's in `public/` nooit rechtstreeks wijzigen.
-3. Push naar de tak `voorbeeld`: Cloudflare Pages maakt daar een voorbeeldversie van.
+3. Push naar de tak `voorbeeld`: Cloudflare Pages maakt daar een voorbeeldversie van op https://voorbeeld.lab160-website.pages.dev.
 4. Goedgekeurd? Zet `voorbeeld` over naar `main`. Dat is de live site.
 
 Cloudflare Pages: geen bouwopdracht, uitvoermap `public`, productietak `main`.
