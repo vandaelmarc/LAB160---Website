@@ -66,9 +66,9 @@ ${top(l, up, "")}
 <blockquote id="zin"${INTRO ? ' class="lang"' : ""}>${x.cl[ALLE.indexOf(SCENE[0])][1]}</blockquote><button class="knop" id="hoor" type="button" data-stop="${esc(x.clStop)}">${x.clB}</button></div>
 <div class="klok" id="klok"><img src="${up}img/claire-${SCENE[0]}.webp" alt="${esc(x.cl[ALLE.indexOf(SCENE[0])][2])}" width="480" height="832" loading="lazy"></div>
 <dl>${x.clF.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></section>
-<section class="kaart app bp" id="bpm"><div class="tekst"><h2>${x.bpH}</h2><p>${x.bpP}</p><a class="knop" href="${BPM}${map(l)}">${x.bpB}</a></div>
+<section class="kaart app bp" id="bpm"><div class="tekst"><h2>${x.bpH}</h2><p>${x.bpP}</p><p class="klein">${x.bpS}</p><a class="knop" href="${BPM}${map(l)}">${x.bpB}</a></div>
 <div class="vak"><img class="scherm" src="${up}img/app-bpm-${l}.webp" alt="${esc(x.bpAlt)}" width="1080" height="1100" loading="lazy"></div></section>
-<section class="kaart bosland"><img class="land" src="${up}img/landschap.svg" alt="${esc(x.heroAlt)}" width="1600" height="840" loading="lazy"><div class="tekst"><h2>${x.blH}</h2><p>${x.blP}</p></div></section>
+<section class="kaart bosland"><picture><source media="(max-width:820px)" srcset="${up}img/bosland-gsm.webp" width="800" height="640"><img class="land" src="${up}img/bosland.webp" alt="${esc(x.heroAlt)}" width="1376" height="768" loading="lazy"></picture><div class="tekst"><h2>${x.blH}</h2><p>${x.blP}</p><p>${x.blP2}</p><p class="klein">${x.ai}</p></div></section>
 </main>
 ${foot(l, up)}
 </body>
