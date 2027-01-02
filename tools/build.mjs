@@ -10,7 +10,9 @@ const VB = process.env.VOORBEELD, OUT = VB ? path.resolve(VB) : path.join(ROOT, 
 if (VB) fs.cpSync(path.join(ROOT, "public"), OUT, { recursive: true });
 const SITE = "https://lab160.eu", MAIL = "info@lab160.eu", WO = "https://lab160-workout.pages.dev/", BPM = "https://bpm-playlist-maker.pages.dev/";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-const SCENE = ["grap", "uitleg", "moed", "zit", "brul", "stil"];
+const ALLE = ["intro", "grap", "uitleg", "moed", "zit", "brul", "stil"];
+// de voorstelling verschijnt zodra haar vier stemclips er zijn
+const INTRO = TALEN.every((l) => fs.existsSync(path.join(ROOT, `public/audio/claire-intro-${l}.mp3`))), SCENE = ALLE.slice(INTRO ? 0 : 1);
 const ix = VB ? "index.html" : "";
 for (const l of TALEN) for (const k of Object.keys(TEKST.nl)) if (!TEKST[l][k] || TEKST[l][k].length === undefined || (Array.isArray(TEKST.nl[k]) && TEKST[l][k].length !== TEKST.nl[k].length)) throw new Error(`tekst ontbreekt: ${l}.${k}`);
 const map = (l) => (l === "nl" ? "" : l + "/");
@@ -55,27 +57,18 @@ for (const l of TALEN) {
 <body>
 ${top(l, up, "")}
 <main id="inhoud">
-<div class="kop"><h1>${x.h1}</h1><p class="intro">${x.intro}</p><a class="knop" href="#apps">${x.kies}</a></div>
-<section class="kaart visie"><img class="land" src="${up}img/landschap.svg" alt="${esc(x.heroAlt)}" width="1600" height="840">
-<div class="tekst"><h2>${x.viH}</h2><p>${x.viP}</p></div>
-<dl>${x.vi.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></section>
-<section class="kaart app wo" id="apps"><div class="tekst"><h2><img src="${up}img/workout.png" alt="" width="52" height="52">${x.woH}</h2><p>${x.woP}</p><p class="klein">${x.woS}</p><a class="knop" href="${WO}">${x.woB}</a></div>
-<img class="scherm" src="${up}img/app-workout-${l}.webp" alt="${esc(x.woAlt)}" width="1500" height="900" loading="lazy"></section>
-<section class="kaart app bp"><div class="tekst"><h2><img src="${up}img/bpm.svg" alt="" width="52" height="52">${x.bpH}</h2><p>${x.bpP}</p><a class="knop" href="${BPM}${map(l)}">${x.bpB}</a></div>
-<div class="vak"><img class="scherm" src="${up}img/app-bpm-${l}.webp" alt="${esc(x.bpAlt)}" width="1080" height="1100" loading="lazy"></div></section>
-<section class="kaart straks routes"><div class="tekst"><p class="maak">${x.roT}</p><h2>${x.roH}</h2><p>${x.roP}</p></div>
-<figure><img src="${up}img/route.svg" alt="" width="1200" height="300" loading="lazy"><ol>${x.roI.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join("")}</ol><figcaption>${x.roC}</figcaption></figure>
-<div class="oproep"><p>${x.roV}</p><a class="knop licht" href="mailto:${MAIL}">${x.roB}</a></div></section>
-<section class="natuur"><div class="tekst"><h2>${x.naH}</h2><p>${x.naP}</p></div><ul>${x.na.map((t) => `<li>${t}</li>`).join("")}</ul></section>
-<section class="kaart samen"><div class="tekst"><h2>${x.inH}</h2><p>${x.inP}</p></div>
-<div class="lijsten"><div class="kan"><h3>${x.kanH}</h3><ul>${x.kan.map((t) => `<li>${t}</li>`).join("")}</ul></div><div><h3>${x.wilH}</h3><ul>${x.wil.map((t) => `<li>${t}</li>`).join("")}</ul></div></div>
-<div class="oproep"><p>${x.inV}</p><a class="knop" href="mailto:${MAIL}">${x.inB}</a></div><p class="klein">${x.inK}</p></section>
+<div class="kop"><h1>${x.h1}</h1><p class="intro">${x.intro}</p>
+<div class="tegels"><a href="${WO}"><img src="${up}img/workout.png" alt="" width="60" height="60"><span><b>Viking Workout</b>${x.teWo}</span></a><a href="${BPM}${map(l)}"><img src="${up}img/bpm.svg" alt="" width="60" height="60"><span><b>BPM Playlist Generator</b>${x.teBp}</span></a></div></div>
+<section class="kaart app wo" id="workout"><div class="tekst"><h2>${x.woH}</h2><p>${x.woP}</p><p>${x.woZ}</p><p class="klein">${x.woS}</p><a class="knop" href="${WO}">${x.woB}</a></div>
+<img class="scherm" src="${up}img/app-workout-${l}.webp" alt="${esc(x.woAlt)}" width="1500" height="900"></section>
 <section class="kaart claire" id="claire"><div class="tekst"><h2>${x.clH}</h2><p>${x.clP}</p>
-<div class="keuze" role="group" aria-labelledby="wat"><p id="wat">${x.clK}</p>${SCENE.map((c, i) => `<button type="button" aria-pressed="${!i}" data-beeld="${up}img/claire-${c}.webp" data-alt="${esc(x.cl[i][2])}" data-zin="${esc(x.cl[i][1])}"${["zit", "stil"].includes(c) ? "" : ` data-stem="${up}audio/claire-${c}-${l}.mp3"`}${c === "brul" ? ' data-klok="rood"' : c === "zit" ? ' data-klok="straks"' : ""}>${x.cl[i][0]}</button>`).join("")}</div>
-<blockquote id="zin">${x.cl[0][1]}</blockquote><button class="knop" id="hoor" type="button" data-stop="${esc(x.clStop)}">${x.clB}</button></div>
-<div class="klok" id="klok"><img src="${up}img/claire-grap.webp" alt="${esc(x.cl[0][2])}" width="480" height="832" loading="lazy"></div>
+<div class="keuze" id="doe" role="group" aria-labelledby="wat"><p id="wat">${x.clK}</p>${SCENE.map((c, i) => [c, i, x.cl[ALLE.indexOf(c)]]).map(([c, i, t]) => `<button type="button" aria-pressed="${!i}" data-beeld="${up}img/claire-${c}.webp" data-alt="${esc(t[2])}" data-zin="${esc(t[1])}"${c === "stil" ? "" : ` data-stem="${up}audio/claire-${c}-${l}.mp3"`}${c === "brul" ? ' data-klok="rood"' : ""}>${t[0]}</button>`).join("")}</div>
+<blockquote id="zin"${INTRO ? ' class="lang"' : ""}>${x.cl[ALLE.indexOf(SCENE[0])][1]}</blockquote><button class="knop" id="hoor" type="button" data-stop="${esc(x.clStop)}">${x.clB}</button></div>
+<div class="klok" id="klok"><img src="${up}img/claire-${SCENE[0]}.webp" alt="${esc(x.cl[ALLE.indexOf(SCENE[0])][2])}" width="480" height="832" loading="lazy"></div>
 <dl>${x.clF.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></section>
-<p class="vraag">${x.askH} <a href="mailto:${MAIL}">${x.askB}</a></p>
+<section class="kaart app bp" id="bpm"><div class="tekst"><h2>${x.bpH}</h2><p>${x.bpP}</p><a class="knop" href="${BPM}${map(l)}">${x.bpB}</a></div>
+<div class="vak"><img class="scherm" src="${up}img/app-bpm-${l}.webp" alt="${esc(x.bpAlt)}" width="1080" height="1100" loading="lazy"></div></section>
+<section class="kaart bosland"><img class="land" src="${up}img/landschap.svg" alt="${esc(x.heroAlt)}" width="1600" height="840" loading="lazy"><div class="tekst"><h2>${x.blH}</h2><p>${x.blP}</p></div></section>
 </main>
 ${foot(l, up)}
 </body>

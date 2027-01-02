@@ -38,23 +38,9 @@ ${loof(60, 838, 1.9)}${spar(1560, 842, 2)}${spar(1468, 846, 1.35)}
 fs.writeFileSync(UIT, svg);
 console.log("landschap getekend");
 
-// Voorbeeldroute voor het blok "routes": pad met vier punten, gelijk verdeeld over de breedte
-const punt = (x, y) => `<circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="${inkt}" stroke-width="7"/>`;
-const route = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<defs><g id="loof"><path d="M-6 0h12v-50H-6z" fill="#5a3b25"/><path d="M0-150c26 0 40 18 38 36 18 8 22 34 6 48-8 24-34 28-46 20-16 8-40 0-44-20-16-12-12-38 4-48 0-20 18-36 42-36z" fill="#2f9457"/><path d="M0-150c26 0 40 18 38 36 18 8 22 34 6 48-8 24-34 28-46 20 30-20 34-70 2-104z" fill="#1f7a4b"/></g></defs>
-${[[90, 236, .8], [215, 240, 1.15], [505, 226, 1], [770, 146, .9], [840, 148, .65], [1090, 148, .92]].map(([x, y, s]) => loof(x, y, s)).join("")}
-<path d="M0 232C140 232 220 236 330 234S520 226 620 190 760 142 920 142s200 6 280 4v154H0z" fill="#57a94f"/>
-<path d="M0 232C140 232 220 236 330 234S520 226 620 190 760 142 920 142s200 6 280 4" stroke="#f6e3b4" stroke-width="20"/>
-<path d="M950 126h84M950 108h84M962 126v16M1022 126v16" stroke="#5a3b25" stroke-width="8"/>
-${punt(24, 232)}${punt(324, 234)}${punt(620, 190)}${punt(920, 142)}
-</svg>
-`;
-fs.writeFileSync(path.join(path.dirname(UIT), "route.svg"), route);
-
-// De klok achter Claire, zoals op het startscherm van Viking Workout (20 minuten, en rood voor Waanzin, grijs voor wat nog komt)
+// De klok achter Claire, zoals op het startscherm van Viking Workout (20 minuten, en rood voor Waanzin)
 const op = (m, q) => { const a = (m * Math.PI) / 30; return `${(310 + q * Math.sin(a)).toFixed(1)} ${(310 - q * Math.cos(a)).toFixed(1)}`; };
 const klok = (m, k) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 620" fill="none" stroke-linecap="round"><circle cx="310" cy="310" r="285" fill="#f4f9fa" stroke="#d3e2e6" stroke-width="10"/><path d="M310 310L${op(0, 263)}A263 263 0 ${m > 30 ? 1 : 0} 1 ${op(m, 263)}z" fill="${k}" fill-opacity=".32"/>${Array.from({ length: 12 }, (_, i) => `<path d="M${op(i * 5, i % 3 ? 254 : 240)}L${op(i * 5, 266)}" stroke="${i * 5 <= m ? k : "#b9c9ce"}" stroke-width="${i % 3 ? 6 : 10}"/>`).join("")}<path d="M310 310L${op(m, 185)}" stroke="${k}" stroke-width="12"/></svg>
 `;
 fs.writeFileSync(path.join(path.dirname(UIT), "klok.svg"), klok(20, "#19b9d3"));
 fs.writeFileSync(path.join(path.dirname(UIT), "klok-rood.svg"), klok(45, "#dc3224"));
-fs.writeFileSync(path.join(path.dirname(UIT), "klok-straks.svg"), klok(20, "#8fa5ac"));
