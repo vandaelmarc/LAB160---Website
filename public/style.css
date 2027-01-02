@@ -22,6 +22,7 @@ h3{margin:0 0 10px;font-size:19px;font-weight:750;letter-spacing:-.015em;line-he
 .kop{color:#fff;padding:clamp(36px,5vw,64px) 0 clamp(28px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}.kop h1{grid-column:1/-1}.intro{font-size:clamp(18px,1.7vw,21px);line-height:1.5;color:#dbe8eb;max-width:50ch}
 /* knoppen */
 .knop{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:14px 30px;border:0;border-radius:28px;background:var(--cyaan);color:var(--inkt);font:800 18px/1.25 Inter,system-ui,sans-serif;letter-spacing:-.01em;text-align:center;text-decoration:none;cursor:pointer}.knop:hover{filter:brightness(1.07)}
+.licht{background:#fff;border:1.5px solid #c9dade;font-weight:700}.licht:hover{filter:none;background:var(--vul)}.knoppen{display:flex;flex-wrap:wrap;gap:12px;width:100%;margin-top:8px}
 .knop:disabled{background:var(--vul);color:var(--zacht);cursor:default;filter:none}
 /* kaarten */
 .kaart{background:#fff;border-radius:30px;border-top:6px solid var(--cyaan);padding:var(--pad);margin:0 0 20px;box-shadow:0 26px 70px #0005}
@@ -30,7 +31,7 @@ h3{margin:0 0 10px;font-size:19px;font-weight:750;letter-spacing:-.015em;line-he
 .bosland{display:grid;gap:26px}.bosland picture{display:contents}.bosland source{display:none}.land{width:calc(100% + 2*var(--pad));max-width:none;margin:calc(-1*var(--pad)) calc(-1*var(--pad)) 6px;height:clamp(300px,44vw,540px);object-fit:cover;object-position:50% 75%;border-radius:24px 24px 0 0}
 .claire dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 36px;border-top:1px solid var(--lijn);padding-top:24px}dt{font-size:19px;font-weight:750;letter-spacing:-.015em;line-height:1.3}dd{margin:6px 0 0;color:#3f565d}
 /* apps */
-.app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px clamp(28px,4vw,56px);align-items:center;overflow:clip}.app h2 img{border-radius:14px;margin-bottom:16px}.app .knop{margin-top:8px}.scherm{width:100%;border-radius:22px}
+.app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px clamp(28px,4vw,56px);align-items:center;overflow:clip}.app h2 img{border-radius:14px;margin-bottom:16px}.scherm{width:100%;border-radius:22px}
 .wo .scherm{width:calc(100% + 120px);max-width:none}.vak{background:var(--vul);border-radius:22px;padding:28px 28px 0;height:440px;overflow:clip}.vak .scherm{max-width:470px;margin:0 auto;border-radius:20px 20px 0 0;box-shadow:0 0 0 1.5px var(--lijn)}
 /* Claire voor haar klok, zoals op het startscherm van de workout */
 .claire{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px;align-items:center;overflow:clip}.claire .knop{margin-top:6px}.klok{background:url(img/klok.svg) 50% 52%/min(100%,400px) no-repeat}.klok.rood{background-image:url(img/klok-rood.svg)}.klok img{height:clamp(440px,44vw,530px);width:auto;margin:0 auto}

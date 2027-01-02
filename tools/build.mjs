@@ -9,6 +9,8 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const VB = process.env.VOORBEELD, OUT = VB ? path.resolve(VB) : path.join(ROOT, "public");
 if (VB) fs.cpSync(path.join(ROOT, "public"), OUT, { recursive: true });
 const SITE = "https://lab160.eu", MAIL = "info@lab160.eu", WO = "https://lab160-workout.pages.dev/", BPM = "https://bpm-playlist-maker.pages.dev/";
+// Altijd de nieuwste versie: de bestandsnaam blijft bij elke release gelijk.
+const APK = { wo: "https://github.com/vandaelmarc/LAB160---Viking-workout/releases/latest/download/LAB160-Workout.apk", bpm: "https://github.com/vandaelmarc/LAB160---BPM-playlist-generator/releases/latest/download/LAB160-BPM.apk" };
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const ALLE = ["intro", "grap", "uitleg", "moed", "zit", "brul", "stil"];
 // de voorstelling verschijnt zodra haar vier stemclips er zijn
@@ -59,14 +61,14 @@ ${top(l, up, "")}
 <main id="inhoud">
 <div class="kop"><h1>${x.h1}</h1><p class="intro">${x.intro}</p>
 <div class="tegels"><a href="${WO}"><img src="${up}img/workout.png" alt="" width="60" height="60"><span><b>Viking Workout</b>${x.teWo}</span></a><a href="${BPM}${map(l)}"><img src="${up}img/bpm.svg" alt="" width="60" height="60"><span><b>BPM Playlist Generator</b>${x.teBp}</span></a></div></div>
-<section class="kaart app wo" id="workout"><div class="tekst"><h2>${x.woH}</h2><p>${x.woP}</p><p>${x.woZ}</p><p class="klein">${x.woS}</p><a class="knop" href="${WO}">${x.woB}</a></div>
+<section class="kaart app wo" id="workout"><div class="tekst"><h2>${x.woH}</h2><p>${x.woP}</p><p>${x.woZ}</p><div class="knoppen"><a class="knop" href="${WO}">${x.woB}</a><a class="knop licht" href="${APK.wo}">${x.apk}</a></div><p class="klein">${x.woS} ${x.apkS}</p></div>
 <img class="scherm" src="${up}img/app-workout-${l}.webp" alt="${esc(x.woAlt)}" width="1500" height="900"></section>
 <section class="kaart claire" id="claire"><div class="tekst"><h2>${x.clH}</h2><p>${x.clP}</p>
 <div class="keuze" id="doe" role="group" aria-labelledby="wat"><p id="wat">${x.clK}</p>${SCENE.map((c, i) => [c, i, x.cl[ALLE.indexOf(c)]]).map(([c, i, t]) => `<button type="button" aria-pressed="${!i}" data-beeld="${up}img/claire-${c}.webp" data-alt="${esc(t[2])}" data-zin="${esc(t[1])}"${c === "stil" ? "" : ` data-stem="${up}audio/claire-${c}-${l}.mp3"`}${c === "brul" ? ' data-klok="rood"' : ""}>${t[0]}</button>`).join("")}</div>
 <blockquote id="zin"${INTRO ? ' class="lang"' : ""}>${x.cl[ALLE.indexOf(SCENE[0])][1]}</blockquote><button class="knop" id="hoor" type="button" data-stop="${esc(x.clStop)}">${x.clB}</button></div>
 <div class="klok" id="klok"><img src="${up}img/claire-${SCENE[0]}.webp" alt="${esc(x.cl[ALLE.indexOf(SCENE[0])][2])}" width="480" height="832" loading="lazy"></div>
 <dl>${x.clF.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></section>
-<section class="kaart app bp" id="bpm"><div class="tekst"><h2>${x.bpH}</h2><p>${x.bpP}</p><p class="klein">${x.bpS}</p><a class="knop" href="${BPM}${map(l)}">${x.bpB}</a></div>
+<section class="kaart app bp" id="bpm"><div class="tekst"><h2>${x.bpH}</h2><p>${x.bpP}</p><div class="knoppen"><a class="knop" href="${BPM}${map(l)}">${x.bpB}</a><a class="knop licht" href="${APK.bpm}">${x.apk}</a></div><p class="klein">${x.bpS} ${x.apkS}</p></div>
 <div class="vak"><img class="scherm" src="${up}img/app-bpm-${l}.webp" alt="${esc(x.bpAlt)}" width="1080" height="1100" loading="lazy"></div></section>
 <section class="kaart bosland"><picture><source media="(max-width:820px)" srcset="${up}img/bosland-gsm.webp" width="800" height="640"><img class="land" src="${up}img/bosland.webp" alt="${esc(x.heroAlt)}" width="1600" height="900" loading="lazy"></picture><div class="tekst"><h2>${x.blH}</h2><p>${x.blP}</p><p>${x.blP2}</p><p class="klein">${x.foto} <a href="https://commons.wikimedia.org/wiki/File:Fietsen_door_de_bomen_4-08-2021_17-40-26.jpg">Paul Hermans</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></div></section>
 </main>

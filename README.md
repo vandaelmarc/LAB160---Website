@@ -7,6 +7,7 @@ De site op [lab160.eu](https://lab160.eu): startpagina met de apps en Claire, en
 - `public/style.css`, `public/site.js`, `public/img/`, `public/font/`, `public/audio/` opmaak, de stem van Claire en beelden
 - `tools/klok.mjs` tekent de klok achter Claire in `public/img/`
 - `public/audio/claire-*.mp3` en `public/img/claire-*.webp`: stemclips en houdingen uit Viking Workout (jokes_1, tip_squat, cheer_22, sg_shout_5, zit_1)
+- De downloadknoppen wijzen naar `releases/latest/download/` van de twee app-repo's: hernoem de APK daar niet
 - `public/img/bosland.webp` (en `bosland-gsm.webp`): "Fietsen door de bomen 4-08-2021 17-40-26", foto van Paul Hermans op Wikimedia Commons, bijgesneden en verkleind, licentie CC BY-SA 4.0 (naam en licentie onder de foto laten staan)
 - `public/img/natuur.webp` (en `natuur-gsm.webp`): de foto van de BPM-generator, al donker getint
 
